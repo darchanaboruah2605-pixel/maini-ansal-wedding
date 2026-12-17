@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f1e5">
+    <meta name="description" content="Two cities. One journey. Join Maini Boruah and Ansal Yadav as they begin a lifetime together on 2 February 2027 in Varanasi.">
+    <title>Maini &amp; Ansal — Two Cities, One Journey</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23681d2b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia' font-size='23' fill='%23f7f1e5'%3EMA%3C/text%3E%3C/svg%3E">
+    <style>
+      :root {
+        color-scheme: light;
+        --wine: #681d2b;
+        --wine-deep: #42131e;
+        --vermilion: #a63b34;
+        --gold: #a48243;
+        --gold-soft: #d3bd83;
+        --cream: #f7f1e5;
+        --paper: #fcf9f2;
+        --ink: #34251f;
+        --muted: #76675b;
+        --green: #52654e;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, Helvetica, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      body.invitation-locked { overflow: hidden; }
+      a { color: inherit; }
+      button, input, select { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      ::selection { background: var(--wine); color: var(--paper); }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        opacity: .14;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      }
+
+      .prelude {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 1.5rem;
+        background:
+          radial-gradient(ellipse at 50% 46%, rgba(255,255,255,.55), transparent 49%),
+          linear-gradient(140deg, #f8f2e7, #efe3cd);
+        transition: opacity 1s ease, visibility 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1);
+      }
+      .prelude::before, .prelude::after {
+        position: absolute;
+        content: "";
+        inset: 13px;
+        border: 1px solid var(--gold);
+        pointer-events: none;
+      }
+      .prelude::after { inset: 19px; border-color: rgba(104,29,43,.38); }
+      .prelude.is-open {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.04);
+      }
+      .prelude-inner {
+        position: relative;
+        width: min(100%, 560px);
+        padding: clamp(2rem, 8vw, 4.5rem) 1.5rem;
+        text-align: center;
+      }
+      .prelude-inner::before {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(164,130,67,.4);
+        content: "";
+        pointer-events: none;
+      }
+      .prelude-kicker, .eyebrow {
+        color: var(--gold);
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+      }
+      .seal {
+        display: grid;
+        width: 104px;
+        height: 104px;
+        margin: 1.5rem auto;
+        place-items: center;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        color: var(--wine);
+        background:
+          radial-gradient(circle, transparent 53%, rgba(164,130,67,.18) 54%, transparent 56%),
+          repeating-conic-gradient(from 0deg, transparent 0deg 14deg, rgba(164,130,67,.25) 14deg 15deg, transparent 15deg 30deg);
+        box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--gold-soft);
+        font-family: var(--serif);
+        font-size: 1.8rem;
+        font-weight: 600;
+      }
+      .prelude h1 {
+        margin: .25rem 0 1.2rem;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(2rem, 8vw, 3.2rem);
+        font-weight: 500;
+        line-height: 1.05;
+      }
+      .prelude p {
+        max-width: 360px;
+        margin: 0 auto 1.8rem;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-style: italic;
+      }
+      .open-button, .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: .6rem;
+        padding: .8rem 1.25rem;
+        border: 1px solid var(--gold);
+        border-radius: 2px;
+        color: var(--paper);
+        background: var(--wine);
+        cursor: pointer;
+        font-size: .72rem;
+        font-weight: 600;
+        letter-spacing: .17em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background .2s ease, color .2s ease, transform .2s ease;
+      }
+      .open-button:hover, .button:hover { background: var(--wine-deep); transform: translateY(-2px); }
+      .prelude-date { margin-top: 1.3rem; color: var(--gold); font-size: .7rem; letter-spacing: .2em; }
+
+      .site { opacity: 0; transition: opacity 1s ease .35s; }
+      .site.is-visible { opacity: 1; }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .65rem clamp(1rem, 4vw, 3.5rem);
+        border-bottom: 1px solid rgba(164,130,67,.35);
+        background: rgba(247,241,229,.93);
+        backdrop-filter: blur(14px);
+      }
+      .brand {
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .brand span { color: var(--gold); font-style: italic; }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(.6rem, 2vw, 1.5rem);
+      }
+      .nav a {
+        color: var(--muted);
+        font-size: .66rem;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .nav a:hover { color: var(--wine); }
+      .nav .music-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        padding: .45rem .6rem;
+        border: 1px solid rgba(164,130,67,.55);
+        border-radius: 30px;
+        color: var(--wine);
+        background: transparent;
+        cursor: pointer;
+        font-size: .62rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .music-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+      .music-toggle[aria-pressed="true"] .music-dot { background: var(--green); box-shadow: 0 0 0 3px rgba(82,101,78,.15); }
+
+      .ornament-band {
+        height: 25px;
+        border-block: 1px solid rgba(104,29,43,.5);
+        background:
+          repeating-linear-gradient(90deg, transparent 0 9px, rgba(164,130,67,.75) 9px 10px, transparent 10px 20px),
+          linear-gradient(90deg, transparent 0 3%, var(--wine) 3% 3.5%, transparent 3.5% 96.5%, var(--wine) 96.5% 97%, transparent 97%);
+        opacity: .72;
+      }
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: min(790px, calc(100svh - 64px));
+        place-items: center;
+        overflow: hidden;
+        padding: 4.5rem 1.5rem;
+        background:
+          radial-gradient(ellipse at 50% 34%, rgba(211,189,131,.18), transparent 40%),
+          linear-gradient(180deg, #f7f1e5, #f4eddd);
+      }
+      .hero::before, .hero::after {
+        position: absolute;
+        content: "";
+        inset: 24px;
+        border: 1px solid rgba(164,130,67,.6);
+        pointer-events: none;
+      }
+      .hero::after { inset: 31px; border-color: rgba(104,29,43,.22); }
+      .hero-inner { position: relative; z-index: 1; width: min(100%, 900px); text-align: center; }
+      .hero-mark {
+        display: inline-grid;
+        width: 100px;
+        height: 100px;
+        margin-bottom: 1.5rem;
+        place-items: center;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        background: rgba(252,249,242,.6);
+        box-shadow: 0 0 0 7px rgba(164,130,67,.09), 0 0 0 8px rgba(164,130,67,.42);
+      }
+      .hero-mark svg { width: 60px; height: 60px; }
+      .blessing {
+        margin: 0 0 1.2rem;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: 1.16rem;
+      }
+      .hero h1 {
+        margin: 0;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(2.8rem, 8vw, 6.6rem);
+        font-weight: 500;
+        letter-spacing: .035em;
+        line-height: .96;
+      }
+      .hero h1 .amp {
+        display: block;
+        margin: .12em 0;
+        color: var(--gold);
+        font-size: .58em;
+        font-style: italic;
+      }
+      .hero-date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1.55rem 0;
+        color: var(--gold);
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .28em;
+      }
+      .hero-date::before, .hero-date::after { width: min(16vw, 90px); height: 1px; background: var(--gold); content: ""; }
+      .hero-tagline {
+        margin: 0;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        font-style: italic;
+      }
+      .hero-subline { margin: .4rem 0 1.6rem; color: var(--muted); font-size: .72rem; letter-spacing: .19em; text-transform: uppercase; }
+      .hero-scroll {
+        display: inline-grid;
+        width: 36px;
+        height: 36px;
+        margin-top: 2.2rem;
+        place-items: center;
+        border: 1px solid var(--gold-soft);
+        border-radius: 50%;
+        color: var(--wine);
+        text-decoration: none;
+        animation: drift 2.5s ease-in-out infinite;
+      }
+      @keyframes drift { 50% { transform: translateY(6px); } }
+      .jaapi {
+        position: absolute;
+        width: clamp(110px, 18vw, 210px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(164,130,67,.45);
+        border-radius: 50%;
+        opacity: .48;
+      }
+      .jaapi::before, .jaapi::after {
+        position: absolute;
+        content: "";
+        inset: 12%;
+        border: 1px solid rgba(104,29,43,.45);
+        border-radius: 50%;
+      }
+      .jaapi::after {
+        inset: 22%;
+        background: repeating-conic-gradient(from 0deg, transparent 0 13deg, rgba(164,130,67,.4) 13deg 14deg, transparent 14deg 30deg);
+      }
+      .jaapi-left { top: 18%; left: -5%; }
+      .jaapi-right { right: -5%; bottom: 12%; }
+
+      section { position: relative; padding: clamp(4.5rem, 9vw, 8.5rem) 1.25rem; }
+      .section-wrap { width: min(100%, 1080px); margin-inline: auto; }
+      .section-heading { max-width: 660px; margin: 0 auto 3rem; text-align: center; }
+      .section-heading h2 {
+        margin: .3rem 0 .45rem;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(2.3rem, 6vw, 4rem);
+        font-weight: 500;
+        line-height: 1;
+      }
+      .section-heading p { max-width: 570px; margin: .8rem auto 0; color: var(--muted); }
+      .rule {
+        display: flex;
+        width: min(250px, 65%);
+        align-items: center;
+        gap: .65rem;
+        margin: 1.1rem auto;
+        color: var(--gold);
+      }
+      .rule::before, .rule::after { height: 1px; flex: 1; background: var(--gold-soft); content: ""; }
+      .rule span { width: 9px; height: 9px; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+      .story {
+        overflow: hidden;
+        background: var(--paper);
+      }
+      .story::before {
+        position: absolute;
+        inset: 17px;
+        border: 1px solid rgba(164,130,67,.25);
+        content: "";
+        pointer-events: none;
+      }
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(160px, .7fr) 1fr;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .city-card {
+        position: relative;
+        min-height: 270px;
+        padding: 1.3rem;
+        border: 1px solid rgba(164,130,67,.4);
+        background:
+          linear-gradient(180deg, rgba(252,249,242,.56), rgba(252,249,242,.96)),
+          repeating-linear-gradient(135deg, rgba(164,130,67,.1) 0 1px, transparent 1px 9px);
+        text-align: center;
+      }
+      .city-card.banaras {
+        background:
+          linear-gradient(180deg, rgba(252,249,242,.38), rgba(252,249,242,.93)),
+          repeating-linear-gradient(45deg, rgba(104,29,43,.08) 0 1px, transparent 1px 8px);
+      }
+      .city-art { width: min(100%, 250px); height: 130px; margin: .35rem auto .7rem; color: var(--wine); }
+      .city-card.banaras .city-art { color: var(--gold); }
+      .city-card h3 { margin: 0; color: var(--wine); font-family: var(--serif); font-size: 1.75rem; font-weight: 500; }
+      .city-card p { margin: .2rem 0 0; color: var(--muted); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; }
+      .match-mark { text-align: center; }
+      .match-mark svg { width: 86px; height: 110px; color: var(--gold); }
+      .match-mark p { margin: .7rem -1rem 0; color: var(--wine); font-family: var(--serif); font-size: 1.35rem; font-style: italic; line-height: 1.2; }
+      .story-quote {
+        max-width: 760px;
+        margin: 3rem auto 0;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: clamp(1.45rem, 3.8vw, 2.3rem);
+        font-style: italic;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .story-quote cite { display: block; margin-top: .75rem; color: var(--gold); font-family: var(--sans); font-size: .65rem; font-style: normal; letter-spacing: .2em; text-transform: uppercase; }
+
+      .families { background: #f0e7d6; }
+      .family-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+      .family-card {
+        position: relative;
+        padding: clamp(1.5rem, 4vw, 2.7rem);
+        border: 1px solid var(--gold);
+        outline: 1px solid rgba(164,130,67,.32);
+        outline-offset: 5px;
+        background: rgba(252,249,242,.72);
+        text-align: center;
+      }
+      .family-card .family-emblem { width: 64px; height: 58px; margin-bottom: .85rem; color: var(--wine); }
+      .family-card h3 { margin: 0; color: var(--wine); font-family: var(--serif); font-size: 2rem; font-weight: 500; letter-spacing: .07em; }
+      .family-card .relation { margin: .5rem 0 .1rem; color: var(--vermilion); font-family: var(--serif); font-size: 1.25rem; font-style: italic; }
+      .family-card .parents { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 1.2rem; }
+      .family-card .origin { margin: 0 0 1rem; color: var(--gold); font-size: .64rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+      .family-join { margin: 1.8rem 0 0; color: var(--wine); font-family: var(--serif); font-size: 1.3rem; font-style: italic; text-align: center; }
+
+      .events { background: var(--wine-deep); color: var(--paper); }
+      .events .section-heading h2 { color: var(--paper); }
+      .events .section-heading p { color: rgba(252,249,242,.72); }
+      .events .eyebrow { color: var(--gold-soft); }
+      .events .rule { color: var(--gold-soft); }
+      .events .rule::before, .events .rule::after { background: rgba(211,189,131,.45); }
+      .event-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      .event-card {
+        position: relative;
+        min-height: 330px;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        border: 1px solid rgba(211,189,131,.65);
+        background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+        text-align: center;
+      }
+      .event-card::before { position: absolute; inset: 7px; border: 1px solid rgba(211,189,131,.2); content: ""; pointer-events: none; }
+      .event-card .event-script { margin: 0; color: var(--gold-soft); font-family: var(--serif); font-size: 1rem; }
+      .event-card h3 { margin: .15rem 0 .7rem; font-family: var(--serif); font-size: 2.2rem; font-weight: 500; }
+      .event-card .event-invite { margin: 0 auto 1.4rem; color: rgba(252,249,242,.73); font-family: var(--serif); font-size: 1.1rem; font-style: italic; line-height: 1.3; }
+      .event-date { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0 auto 1.25rem; }
+      .event-date .day { color: var(--gold-soft); font-family: var(--serif); font-size: 2.6rem; line-height: 1; }
+      .event-date .details { color: rgba(252,249,242,.85); font-size: .67rem; letter-spacing: .12em; text-align: left; text-transform: uppercase; }
+      .event-time { color: var(--gold-soft); font-family: var(--serif); font-size: 1.3rem; }
+      .event-venue { margin: 1rem 0 0; color: rgba(252,249,242,.8); font-size: .74rem; line-height: 1.5; }
+      .event-venue strong { display: block; color: var(--paper); font-size: .72rem; letter-spacing: .12em; }
+
+      .countdown {
+        padding-block: 4rem;
+        background: #e9dfcb;
+        text-align: center;
+      }
+      .countdown h2 { margin: .2rem 0 1.5rem; color: var(--wine); font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; }
+      .timer { display: flex; justify-content: center; gap: clamp(.7rem, 4vw, 2.5rem); }
+      .timer-unit { min-width: 64px; color: var(--wine); }
+      .timer-unit strong { display: block; font-family: var(--serif); font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 500; line-height: 1; }
+      .timer-unit span { display: block; margin-top: .35rem; color: var(--muted); font-size: .6rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+      .venue { background: var(--paper); }
+      .venue-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 360px;
+        border: 1px solid rgba(164,130,67,.5);
+        background: var(--cream);
+      }
+      .venue-art {
+        position: relative;
+        display: grid;
+        min-height: 260px;
+        place-items: center;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(104,29,43,.02), rgba(104,29,43,.15)),
+          repeating-linear-gradient(90deg, transparent 0 12px, rgba(164,130,67,.13) 12px 13px);
+      }
+      .venue-art::before {
+        position: absolute;
+        right: -10%;
+        bottom: -34%;
+        left: -10%;
+        height: 65%;
+        border-radius: 50% 50% 0 0;
+        background: rgba(164,130,67,.12);
+        content: "";
+      }
+      .venue-art svg { position: relative; z-index: 1; width: min(80%, 340px); color: var(--wine); }
+      .venue-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 3rem); }
+      .venue-copy h3 { margin: .35rem 0 .1rem; color: var(--wine); font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 500; }
+      .venue-copy .venue-sub { margin: 0; color: var(--gold); font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+      .venue-copy address { margin: .5rem 0 1.5rem; color: var(--muted); font-style: normal; }
+      .venue-copy .button { align-self: flex-start; }
+      .map-note { margin: .75rem 0 0; color: var(--muted); font-size: .68rem; }
+
+      .gallery { background: #eee5d4; }
+      .gallery-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; }
+      .gallery-tile {
+        position: relative;
+        display: flex;
+        min-height: 250px;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        padding: 1.2rem;
+        border: 1px solid rgba(164,130,67,.52);
+        background: var(--paper);
+      }
+      .gallery-tile::before, .gallery-tile::after { position: absolute; pointer-events: none; content: ""; }
+      .gallery-tile::before { inset: 9px; border: 1px solid rgba(164,130,67,.35); }
+      .gallery-tile .gallery-symbol { position: absolute; top: 50%; left: 50%; width: 88px; height: 88px; color: var(--gold); opacity: .65; transform: translate(-50%,-58%); }
+      .gallery-tile:nth-child(1) { background: radial-gradient(ellipse at center, #f3ead6, #e1d1b3); }
+      .gallery-tile:nth-child(2) { background: radial-gradient(ellipse at center, #ead7c9, #d6bd9d); }
+      .gallery-tile:nth-child(3) { background: radial-gradient(ellipse at center, #e7e1d1, #d2d3bb); }
+      .gallery-tile:nth-child(2) .gallery-symbol { color: var(--wine); }
+      .gallery-tile:nth-child(3) .gallery-symbol { color: var(--green); }
+      .gallery-tile h3 { position: relative; z-index: 1; margin: 0; color: var(--wine); font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
+      .gallery-tile p { position: relative; z-index: 1; margin: .1rem 0 0; color: var(--muted); font-size: .67rem; }
+      .gallery-note { margin: 1rem auto 0; color: var(--muted); font-size: .72rem; text-align: center; }
+
+      .rsvp { background: var(--paper); }
+      .rsvp-panel {
+        width: min(100%, 700px);
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border: 1px solid var(--gold);
+        outline: 1px solid rgba(164,130,67,.28);
+        outline-offset: 6px;
+        background: var(--cream);
+      }
+      .rsvp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .field { display: grid; gap: .35rem; }
+      .field.full { grid-column: 1 / -1; }
+      .field label { color: var(--wine); font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+      .field input, .field select {
+        width: 100%;
+        min-height: 46px;
+        padding: .65rem .75rem;
+        border: 1px solid rgba(164,130,67,.55);
+        border-radius: 0;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .field input:focus, .field select:focus { outline: 2px solid rgba(104,29,43,.24); border-color: var(--wine); }
+      .rsvp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: .35rem; }
+      .button.secondary { color: var(--wine); background: transparent; }
+      .button.secondary:hover { color: var(--paper); }
+      .rsvp-help { margin: .8rem 0 0; color: var(--muted); font-size: .68rem; }
+      .form-status { min-height: 1.4em; margin: .45rem 0 0; color: var(--wine); font-size: .75rem; }
+
+      .closing {
+        overflow: hidden;
+        padding-block: 5rem;
+        color: var(--paper);
+        background:
+          radial-gradient(ellipse at 50% 110%, rgba(164,130,67,.22), transparent 55%),
+          var(--wine-deep);
+        text-align: center;
+      }
+      .closing .eyebrow { color: var(--gold-soft); }
+      .closing h2 { margin: .35rem 0 1.2rem; font-family: var(--serif); font-size: clamp(2.4rem, 7vw, 4.5rem); font-style: italic; font-weight: 500; line-height: 1; }
+      .closing p { max-width: 640px; margin: .4rem auto; color: rgba(252,249,242,.86); font-family: var(--serif); font-size: 1.2rem; }
+      .closing .closing-date { margin-top: 1.6rem; color: var(--gold-soft); font-family: var(--sans); font-size: .7rem; letter-spacing: .28em; }
+      .closing-mark { width: 44px; height: 44px; margin: 1.8rem auto 0; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold-soft); font-family: var(--serif); font-size: 1.2rem; line-height: 42px; }
+      footer { padding: 1.2rem; color: var(--muted); background: var(--cream); font-size: .65rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+      .reveal.in-view { opacity: 1; transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+      @media (max-width: 760px) {
+        .topbar { flex-wrap: wrap; justify-content: center; padding-inline: .8rem; }
+        .brand { display: none; }
+        .nav { width: 100%; justify-content: center; gap: clamp(.6rem, 3vw, 1.3rem); }
+        .nav a { font-size: .59rem; letter-spacing: .08em; }
+        .nav .music-toggle { padding: .4rem .55rem; font-size: .58rem; }
+        .hero { min-height: 650px; min-height: min(760px, calc(100svh - 58px)); }
+        .jaapi-left { left: -15%; }
+        .jaapi-right { right: -15%; }
+        .story-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+        .city-card { min-height: 230px; }
+        .match-mark { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .match-mark svg { width: 50px; height: 65px; }
+        .match-mark p { margin: 0; }
+        .family-grid, .event-grid { grid-template-columns: 1fr; }
+        .family-card { margin: 0 .4rem; }
+        .event-card { min-height: 310px; }
+        .venue-card { grid-template-columns: 1fr; }
+        .venue-art { min-height: 230px; }
+        .gallery-grid { grid-template-columns: 1fr 1fr; }
+        .gallery-tile:first-child { grid-column: 1 / -1; min-height: 220px; }
+      }
+      @media (max-width: 430px) {
+        .nav { gap: .5rem; }
+        .nav a { font-size: .53rem; }
+        .hero::before { inset: 15px; }
+        .hero::after { inset: 21px; }
+        .rsvp-form { grid-template-columns: 1fr; }
+        .field.full { grid-column: auto; }
+        .gallery-grid { grid-template-columns: 1fr; }
+        .gallery-tile:first-child { grid-column: auto; }
+        .gallery-tile { min-height: 200px; }
+      }
+    </style>
+  </head>
+  <body class="invitation-locked">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="prelude" id="prelude" role="dialog" aria-modal="true" aria-labelledby="prelude-title">
+      <div class="prelude-inner">
+        <div class="prelude-kicker">With the divine blessings of Lord Shiva and Goddess Parvati</div>
+        <div class="seal" aria-hidden="true">M<span style="color:var(--gold);font-style:italic">&amp;</span>A</div>
+        <h1 id="prelude-title">Two cities.<br>One journey.</h1>
+        <p>Two badminton players. One lifetime together.</p>
+        <button class="open-button" id="openInvitation" type="button">Open our invitation <span aria-hidden="true">↗</span></button>
+        <div class="prelude-date">02 FEBRUARY 2027 · VARANASI</div>
+      </div>
+    </div>
+
+    <div class="site" id="site">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Maini and Ansal, home">Maini <span>&amp;</span> Ansal</a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#story">Our story</a>
+          <a href="#families">Families</a>
+          <a href="#events">Celebrations</a>
+          <a href="#venue">Venue</a>
+          <a href="#rsvp">RSVP</a>
+          <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn music on"><span class="music-dot" aria-hidden="true"></span><span id="musicLabel">Music off</span></button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+          <span class="jaapi jaapi-left" aria-hidden="true"></span>
+          <span class="jaapi jaapi-right" aria-hidden="true"></span>
+          <div class="hero-inner">
+            <div class="hero-mark" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none">
+                <path d="M36 8 21 24l15 37 15-37L36 8Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M21 24h30M25 29h22M28 37h16M31 45h10M34 53h4" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="36" cy="14" r="3" fill="var(--vermilion)"/>
+                <path d="M19 23c-7 4-10 10-10 18M53 23c7 4 10 10 10 18" stroke="var(--gold)" stroke-width="1"/>
+              </svg>
+            </div>
+            <p class="blessing">॥ श्री गणेशाय नमः ॥</p>
+            <p class="eyebrow">With the divine blessings of Lord Shiva and Goddess Parvati</p>
+            <h1 id="hero-title">Maini Boruah<span class="amp">&amp;</span>Ansal Yadav</h1>
+            <div class="hero-date">02 February 2027</div>
+            <p class="hero-tagline">Two cities. One journey.</p>
+            <p class="hero-subline">Two badminton players. One lifetime together.</p>
+            <a class="button" href="#events">Join our celebration <span aria-hidden="true">↓</span></a>
+            <br><a class="hero-scroll" href="#story" aria-label="Scroll to our story">↓</a>
+          </div>
+        </section>
+        <div class="ornament-band" aria-hidden="true"></div>
+
+        <section class="story" id="story" aria-labelledby="story-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">প্ৰেমৰ কাহিনী · प्रेम कथा</div>
+              <h2 id="story-title">Our Love Story</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>From Sivasagar’s royal grace to the serenity of Banaras, two journeys found their way to the same court.</p>
+            </div>
+            <div class="story-grid">
+              <article class="city-card">
+                <svg class="city-art" viewBox="0 0 260 140" fill="none" aria-hidden="true">
+                  <path d="M26 112h208M43 103h174M54 103V76l12-12 12 12v27M86 103V61l13-14 13 14v42M122 103V51l14-17 14 17v52M158 103V61l13-14 13 14v42M194 103V76l12-12 12 12v27" stroke="currentColor" stroke-width="2"/>
+                  <path d="M36 112h188M105 34h62M111 30l25-17 25 17M39 118h182M47 125h166" stroke="var(--gold)" stroke-width="1.5"/>
+                  <path d="M1 133c38-10 62 8 100-1 35-8 71 8 100-1 20-6 39-2 58 2" stroke="var(--green)" stroke-width="1.5"/>
+                  <circle cx="37" cy="53" r="2" fill="var(--vermilion)"/><circle cx="225" cy="46" r="2" fill="var(--vermilion)"/>
+                </svg>
+                <h3>Sivasagar</h3>
+                <p>Assamese soul · bride’s home</p>
+              </article>
+              <div class="match-mark" aria-label="A perfect match">
+                <svg viewBox="0 0 90 120" fill="none" aria-hidden="true">
+                  <path d="M45 6 22 30l23 77 23-77L45 6Z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M22 30h46M28 40h34M32 52h26M36 66h18M40 80h10M43 93h4" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M17 29c-9 5-13 12-13 22M73 29c9 5 13 12 13 22" stroke="var(--wine)" stroke-width="1.3"/>
+                  <circle cx="45" cy="12" r="3" fill="var(--vermilion)"/>
+                </svg>
+                <p>One beautiful<br>match</p>
+              </div>
+              <article class="city-card banaras">
+                <svg class="city-art" viewBox="0 0 260 140" fill="none" aria-hidden="true">
+                  <path d="M17 103h225M31 103l15-14h26l14 14M50 88V52l10-17 10 17v36M90 103l11-12h25l11 12M105 90V65l9-15 9 15v25M140 103l12-17h39l14 17M158 86V43l9-18 9 18v43M183 86V57l8-14 8 14v29" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M48 53h24M104 66h20M157 44h20M20 110h216M32 116h201M45 122h175" stroke="var(--gold)" stroke-width="1.3"/>
+                  <path d="M0 130c34-6 63 5 93 0 37-6 69 5 103 0 26-4 44 2 64 1" stroke="var(--green)" stroke-width="1.5"/>
+                  <path d="M37 129v-9m0 0-5-7m5 7 6-7m43 17v-8m0 0-4-6m4 6 5-6" stroke="var(--green)" stroke-width="1.2"/>
+                  <circle cx="223" cy="24" r="11" stroke="var(--gold)" stroke-width="1.3"/>
+                </svg>
+                <h3>Banaras</h3>
+                <p>Banarasi royalty · groom’s home</p>
+              </article>
+            </div>
+            <blockquote class="story-quote">
+              “Same game. Different cities.<br>Now, same team.”
+              <cite>Our journey, in our own words</cite>
+            </blockquote>
+          </div>
+        </section>
+
+        <section class="families" id="families" aria-labelledby="families-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">দুয়ো পৰিয়াল · दो परिवार</div>
+              <h2 id="families-title">Two Families</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>With the love and blessings of the families who made us who we are.</p>
+            </div>
+            <div class="family-grid">
+              <article class="family-card">
+                <svg class="family-emblem" viewBox="0 0 90 70" fill="none" aria-hidden="true">
+                  <path d="M10 60h70M18 56V36l9-11 9 11v20M39 56V26l6-12 6 12v30M54 56V36l9-11 9 11v20M14 61h62M27 21l18-11 18 11" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 65h74" stroke="var(--gold)" stroke-width="1.5"/>
+                </svg>
+                <p class="origin">The bride · Sivasagar’s royal grace</p>
+                <h3>Maini Boruah</h3>
+                <p class="relation">Daughter of</p>
+                <p class="parents">Minakshi Boruah &amp; Suresh Boruah</p>
+              </article>
+              <article class="family-card">
+                <svg class="family-emblem" viewBox="0 0 90 70" fill="none" aria-hidden="true">
+                  <path d="M12 59h66M22 55V34l10-11 10 11v21M39 55V25l6-13 6 13v30M51 55V34l9-11 9 11v21M16 62h58" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M30 22 45 8l15 14M9 67h72" stroke="var(--gold)" stroke-width="1.5"/>
+                </svg>
+                <p class="origin">The groom · the serenity of Banaras</p>
+                <h3>Ansal Yadav</h3>
+                <p class="relation">Son of</p>
+                <p class="parents">Dheeraja &amp; Ram Lochan</p>
+              </article>
+            </div>
+            <p class="family-join">Two families, one beginning.</p>
+          </div>
+        </section>
+
+        <section class="events" id="events" aria-labelledby="events-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">શુભ বিবাহ · शुभ विवाह</div>
+              <h2 id="events-title">The Celebrations</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>We joyfully invite you and your family to witness, celebrate and bless our new beginning.</p>
+            </div>
+            <div class="event-grid">
+              <article class="event-card">
+                <p class="event-script">শুভ বিবাহ · शुभ विवाह</p>
+                <h3>The Wedding Ceremony</h3>
+                <p class="event-invite">Your presence will be our greatest blessing</p>
+                <div class="event-date">
+                  <span class="day">02</span>
+                  <span class="details">Tuesday<br>February 2027</span>
+                </div>
+                <div class="event-time">9:00 AM onwards</div>
+                <p class="event-venue"><strong>The Sangeeta Palace</strong>Lawn &amp; Banquet Hall<br>Varanasi, Uttar Pradesh, India</p>
+              </article>
+              <article class="event-card">
+                <p class="event-script">প্ৰীতি ভোজ · प्रीति भोज</p>
+                <h3>The Reception</h3>
+                <p class="event-invite">Come, share our joy and bless our new beginning</p>
+                <div class="event-date">
+                  <span class="day">02</span>
+                  <span class="details">Tuesday<br>February 2027</span>
+                </div>
+                <div class="event-time">7:30 PM onwards</div>
+                <p class="event-venue"><strong>The Sangeeta Palace</strong>Lawn &amp; Banquet Hall<br>Varanasi, Uttar Pradesh, India</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="countdown" aria-labelledby="countdown-title">
+          <div class="section-wrap reveal">
+            <div class="eyebrow">Until we say “I do”</div>
+            <h2 id="countdown-title">The day is drawing near</h2>
+            <div class="timer" aria-label="Countdown to the wedding ceremony">
+              <div class="timer-unit"><strong id="days">—</strong><span>Days</span></div>
+              <div class="timer-unit"><strong id="hours">—</strong><span>Hours</span></div>
+              <div class="timer-unit"><strong id="minutes">—</strong><span>Minutes</span></div>
+              <div class="timer-unit"><strong id="seconds">—</strong><span>Seconds</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="venue" id="venue" aria-labelledby="venue-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">বিবাহস্থলীলৈ পথ · विवाह स्थल का मार्ग</div>
+              <h2 id="venue-title">Find Your Way</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>We look forward to welcoming you in Varanasi.</p>
+            </div>
+            <div class="venue-card">
+              <div class="venue-art" aria-hidden="true">
+                <svg viewBox="0 0 380 230" fill="none">
+                  <path d="M31 192h318M46 183h288M61 183V95l18-25 18 25v88M107 183V72l21-35 21 35v111M159 183V58l31-42 31 42v125M221 183V72l21-35 21 35v111M269 183V95l18-25 18 25v88" stroke="currentColor" stroke-width="2"/>
+                  <path d="M68 97h22M114 74h28M165 60h50M228 74h28M276 97h22M48 190h284M74 198h230" stroke="var(--gold)" stroke-width="1.5"/>
+                  <path d="M0 211c46-9 73 6 118 0 46-7 84 7 132 0 44-6 81 8 130 0" stroke="var(--green)" stroke-width="1.6"/>
+                  <circle cx="190" cy="17" r="4" fill="var(--vermilion)"/>
+                </svg>
+              </div>
+              <div class="venue-copy">
+                <div class="eyebrow">The gathering place</div>
+                <h3 id="venue-name">The Sangeeta Palace</h3>
+                <p class="venue-sub">Lawn &amp; Banquet Hall</p>
+                <address>Varanasi, Uttar Pradesh, India</address>
+                <a class="button" href="https://maps.app.goo.gl/4LH6iLDecPSwKZuH7" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+                <p class="map-note">Directions open in Google Maps.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">Our worlds, woven together</div>
+              <h2 id="gallery-title">A little glimpse</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>A meeting of Assamese warmth, Banarasi artistry, and the game that first brought two journeys close.</p>
+            </div>
+            <div class="gallery-grid">
+              <article class="gallery-tile">
+                <svg class="gallery-symbol" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <circle cx="50" cy="50" r="43" stroke="currentColor"/>
+                  <circle cx="50" cy="50" r="31" stroke="var(--vermilion)"/>
+                  <path d="M50 10v80M10 50h80M22 22l56 56M78 22 22 78" stroke="currentColor" opacity=".8"/>
+                  <path d="m50 28 7 15 15 7-15 7-7 15-7-15-15-7 15-7 7-15Z" stroke="var(--vermilion)"/>
+                  <circle cx="50" cy="50" r="5" fill="var(--gold)"/>
+                </svg>
+                <h3>Assamese heirlooms</h3>
+                <p>Red, white &amp; woven with love</p>
+              </article>
+              <article class="gallery-tile">
+                <svg class="gallery-symbol" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 8 34 28l16 48 16-48L50 8Z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M34 28h32M38 38h24M41 49h18M44 60h12M47 69h6" stroke="currentColor"/>
+                  <path d="M30 27c-8 5-12 12-12 20M70 27c8 5 12 12 12 20" stroke="var(--gold)" stroke-width="1.5"/>
+                  <path d="m28 69 43-16M23 77l43-16M18 85l43-16" stroke="var(--wine)" stroke-width="2"/>
+                  <circle cx="50" cy="12" r="3" fill="var(--vermilion)"/>
+                </svg>
+                <h3>Our shared game</h3>
+                <p>Two players, now one team</p>
+              </article>
+              <article class="gallery-tile">
+                <svg class="gallery-symbol" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M5 72h90M12 66l8-8h14l8 8M23 57V34l7-13 7 13v23M44 66l8-8h14l8 8M53 57V41l6-11 6 11v16M70 66l7-8h13l6 8M77 57V30l6-13 6 13v27" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M15 78h70M25 84h50M0 92c22-5 35 4 51 0 16-4 31 4 49 0" stroke="var(--gold)" stroke-width="1.5"/>
+                  <circle cx="82" cy="14" r="7" stroke="var(--gold)"/>
+                </svg>
+                <h3>Banarasi evenings</h3>
+                <p>Palace lights by the Ganga</p>
+              </article>
+            </div>
+            <p class="gallery-note">Illustrated keepsakes for now — the invitation PDF did not include a separate photo gallery.</p>
+          </div>
+        </section>
+
+        <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+          <div class="section-wrap reveal">
+            <div class="section-heading">
+              <div class="eyebrow">We would be honoured</div>
+              <h2 id="rsvp-title">Will you join us?</h2>
+              <div class="rule" aria-hidden="true"><span></span></div>
+              <p>Let us know if you can celebrate with us. Your response will open as a ready-to-send WhatsApp message.</p>
+            </div>
+            <div class="rsvp-panel">
+              <form class="rsvp-form" id="rsvpForm">
+                <div class="field full">
+                  <label for="guestName">Your name</label>
+                  <input id="guestName" name="guestName" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="attendance">Will you attend?</label>
+                  <select id="attendance" name="attendance" required>
+                    <option value="" selected disabled>Please choose</option>
+                    <option value="Joyfully accepts">Joyfully accepts</option>
+                    <option value="Regretfully declines">Regretfully declines</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="guestCount">Number of guests</label>
+                  <input id="guestCount" name="guestCount" type="number" min="1" step="1" value="1" required>
+                </div>
+                <div class="field full">
+                  <div class="rsvp-actions">
+                    <button class="button" type="submit">Continue with WhatsApp <span aria-hidden="true">↗</span></button>
+                    <button class="button secondary" id="shareButton" type="button">Share invitation <span aria-hidden="true">↗</span></button>
+                  </div>
+                  <p class="rsvp-help">No RSVP phone number was listed on the invitation. WhatsApp will let you choose the recipient before sending.</p>
+                  <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="closing" aria-labelledby="closing-title">
+          <div class="section-wrap reveal">
+            <div class="eyebrow">With love &amp; blessings</div>
+            <h2 id="closing-title">A new beginning</h2>
+            <p>May Lord Shiva and Goddess Parvati bless this union with enduring love, peace and joy.</p>
+            <p>We await your presence and your blessings.</p>
+            <p class="closing-date">MAINI &amp; ANSAL · 02 · 02 · 2027</p>
+            <div class="closing-mark" aria-hidden="true">M&amp;A</div>
+          </div>
+        </section>
+      </main>
+      <div class="ornament-band" aria-hidden="true"></div>
+      <footer>Two cities. One journey. · Maini Boruah &amp; Ansal Yadav · Varanasi, 2027</footer>
+    </div>
+
+    <script>
+      const prelude = document.getElementById("prelude");
+      const site = document.getElementById("site");
+      document.getElementById("openInvitation").addEventListener("click", () => {
+        prelude.classList.add("is-open");
+        site.classList.add("is-visible");
+        document.body.classList.remove("invitation-locked");
+        window.setTimeout(() => prelude.setAttribute("aria-hidden", "true"), 1000);
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("in-view"));
+      }
+
+      const weddingTime = new Date("2027-02-02T09:00:00+05:30").getTime();
+      const countdownFields = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds")
+      };
+      function updateCountdown() {
+        const remaining = Math.max(0, weddingTime - Date.now());
+        countdownFields.days.textContent = Math.floor(remaining / 86400000);
+        countdownFields.hours.textContent = Math.floor((remaining % 86400000) / 3600000);
+        countdownFields.minutes.textContent = Math.floor((remaining % 3600000) / 60000);
+        countdownFields.seconds.textContent = Math.floor((remaining % 60000) / 1000);
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const musicToggle = document.getElementById("musicToggle");
+      const musicLabel = document.getElementById("musicLabel");
+      let audioContext;
+      let musicNodes = [];
+      let musicTimer;
+      let noteIndex = 0;
+      const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 392];
+      function playNote() {
+        if (!audioContext || audioContext.state !== "running") return;
+        const now = audioContext.currentTime;
+        const frequency = notes[noteIndex % notes.length];
+        noteIndex += 1;
+        const flute = audioContext.createOscillator();
+        const fluteGain = audioContext.createGain();
+        flute.type = "sine";
+        flute.frequency.setValueAtTime(frequency, now);
+        fluteGain.gain.setValueAtTime(0.0001, now);
+        fluteGain.gain.exponentialRampToValueAtTime(0.035, now + 0.12);
+        fluteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
+        flute.connect(fluteGain).connect(audioContext.destination);
+        flute.start(now);
+        flute.stop(now + 1.75);
+        const pad = audioContext.createOscillator();
+        const padGain = audioContext.createGain();
+        pad.type = "triangle";
+        pad.frequency.setValueAtTime(frequency / 2, now);
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.exponentialRampToValueAtTime(0.012, now + 0.35);
+        padGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        pad.connect(padGain).connect(audioContext.destination);
+        pad.start(now);
+        pad.stop(now + 2.25);
+        musicNodes = [flute, pad];
+      }
+      musicToggle.addEventListener("click", async () => {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === "suspended") await audioContext.resume();
+        if (musicToggle.getAttribute("aria-pressed") !== "true") {
+          musicToggle.setAttribute("aria-pressed", "true");
+          musicToggle.setAttribute("aria-label", "Turn music off");
+          musicLabel.textContent = "Music on";
+          playNote();
+          musicTimer = window.setInterval(playNote, 1900);
+        } else {
+          window.clearInterval(musicTimer);
+          musicNodes.forEach((node) => { try { node.stop(); } catch (_) {} });
+          musicNodes = [];
+          musicToggle.setAttribute("aria-pressed", "false");
+          musicToggle.setAttribute("aria-label", "Turn music on");
+          musicLabel.textContent = "Music off";
+        }
+      });
+
+      const invitationLink = window.location.href.split("#")[0];
+      const shareText = `With the blessings of our families, Maini Boruah & Ansal Yadav invite you to celebrate their wedding on 2 February 2027 at The Sangeeta Palace, Lawn & Banquet Hall, Varanasi. Wedding ceremony: 9:00 AM onwards. Reception: 7:30 PM onwards. ${invitationLink}`;
+      document.getElementById("shareButton").addEventListener("click", async () => {
+        const status = document.getElementById("formStatus");
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "Maini & Ansal — Wedding Invitation", text: shareText, url: invitationLink });
+            status.textContent = "Invitation shared.";
+          } catch (error) {
+            if (error.name !== "AbortError") status.textContent = "Sharing was unavailable. Please try WhatsApp instead.";
+          }
+        } else {
+          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
+          status.textContent = "Choose a WhatsApp contact to share the invitation.";
+        }
+      });
+
+      document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const message = `Wedding RSVP — Maini Boruah & Ansal Yadav\nName: ${data.get("guestName")}\nAttendance: ${data.get("attendance")}\nNumber of guests: ${data.get("guestCount")}\nWedding ceremony: 2 February 2027, 9:00 AM onwards\nReception: 2 February 2027, 7:30 PM onwards\nThe Sangeeta Palace, Lawn & Banquet Hall, Varanasi, Uttar Pradesh, India`;
+        document.getElementById("formStatus").textContent = "Choose a WhatsApp contact to send your RSVP.";
+        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      });
+    </script>
+  </body>
+</html>
